@@ -26,5 +26,8 @@ def parse(stylesheet):
         for declaration in declaration_list:
             if declaration.type == "declaration":
                 prop = declaration.name.strip()
-                css[selector][prop] = tinycss2.serialize(declaration.value).strip()
+                value = tinycss2.serialize(declaration.value).strip()
+                if declaration.important:
+                    value += " !important"
+                css[selector][prop] = value
     return css

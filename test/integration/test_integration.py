@@ -576,3 +576,12 @@ def test_parse_empty_comma_segments(stylesheet, expected):
 
     qss = qstylizer.parser.parse(stylesheet)
     assert qss.toString() == expected
+
+
+def test_parse_keeps_important():
+    import qstylizer.parser
+
+    qss = qstylizer.parser.parse("QWidget { color: red !important; margin: 0px; }")
+    assert qss.toString() == (
+        "QWidget {\n    color: red !important;\n    margin: 0px;\n}\n"
+    )
